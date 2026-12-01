@@ -28,7 +28,7 @@ export const WelcomeBanner: React.FC<WelcomeBannerProps> = ({
     <div className="welcome-banner">
       <div className="banner-content">
         <div className="banner-badge">Live Full-Stack Mode • Phase 5</div>
-        <h2>Welcome back, Faazil! 👋</h2>
+        <h2>Welcome back, My Profile! 👋</h2>
         <p>
           You currently have{' '}
           <strong>{interviewCount} interview{interviewCount === 1 ? '' : 's'}</strong>{' '}
@@ -42,20 +42,19 @@ export const WelcomeBanner: React.FC<WelcomeBannerProps> = ({
         {/* Live Backend Connection Indicator */}
         <div className="backend-indicator">
           <span
-            className={`indicator-dot ${
-              backendOnline === true
-                ? 'dot-online'
-                : backendOnline === false
+            className={`indicator-dot ${backendOnline === true
+              ? 'dot-online'
+              : backendOnline === false
                 ? 'dot-offline'
                 : 'dot-checking'
-            }`}
+              }`}
           ></span>
           <span className="indicator-text">
             {backendOnline === true
               ? 'FastAPI & SQLite Connected'
               : backendOnline === false
-              ? 'Backend API Offline (Port 8000)'
-              : 'Checking API...'}
+                ? 'Backend API Offline (Port 8000)'
+                : 'Checking API...'}
           </span>
         </div>
       </div>

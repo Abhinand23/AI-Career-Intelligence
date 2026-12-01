@@ -80,7 +80,7 @@ export const Header: React.FC<HeaderProps> = ({
             <span className="avatar-online-dot"></span>
           </div>
           <div className="user-info">
-            <span className="user-name">Faazil</span>
+            <span className="user-name">My Profile</span>
             <span className="user-role">CSE Student</span>
           </div>
         </div>
