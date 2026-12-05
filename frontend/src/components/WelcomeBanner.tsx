@@ -51,7 +51,7 @@ export const WelcomeBanner: React.FC<WelcomeBannerProps> = ({
           ></span>
           <span className="indicator-text">
             {backendOnline === true
-              ? 'FastAPI & SQLite Connected'
+              ? 'FastAPI & PostgreSQL Connected'
               : backendOnline === false
                 ? 'Backend API Offline (Port 8000)'
                 : 'Checking API...'}

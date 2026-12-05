@@ -252,7 +252,21 @@ function App() {
               </section>
             </>
           )}
-
+          {/* My Applications Tab */}
+          {activeTab === 'My Applications' && (
+            <section className="grid-table-col">
+              <RecentApplications
+                applications={applications}
+                isLoading={isLoading}
+                error={error}
+                searchQuery={searchQuery}
+                onOpenAddModal={() => setIsAddModalOpen(true)}
+                onViewApplication={(app) => setSelectedAppForDetail(app)}
+                onDeleteApplication={handleDeleteApplication}
+                onRetry={fetchApplications}
+              />
+            </section>
+          )}
           {/* AI Resume Matcher Tab */}
           {activeTab === 'AI Resume Matcher' && <ResumeMatcher />}
 
@@ -261,6 +275,7 @@ function App() {
 
           {/* Placeholder views for other tabs */}
           {activeTab !== 'Dashboard' &&
+            activeTab !== 'My Applications' &&
             activeTab !== 'AI Resume Matcher' &&
             activeTab !== 'Interview Prep' && (
               <div className="placeholder-view">

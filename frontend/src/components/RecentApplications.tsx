@@ -87,7 +87,7 @@ export const RecentApplications: React.FC<RecentApplicationsProps> = ({
         <div>
           <h3>Recent Applications</h3>
           <p className="section-desc">
-            Directly synced with your SQLite database
+            Directly synced with your PostgreSQL database
           </p>
         </div>
 
@@ -247,7 +247,7 @@ export const RecentApplications: React.FC<RecentApplicationsProps> = ({
       <div className="table-footer">
         <span>
           Showing <strong>{filteredApps.length}</strong> of{' '}
-          <strong>{applications.length}</strong> total applications in SQLite
+          <strong>{applications.length}</strong> total applications in PostgreSQL
         </span>
         {selectedFilter !== 'All' && (
           <button

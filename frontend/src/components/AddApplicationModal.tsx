@@ -121,7 +121,7 @@ export const AddApplicationModal: React.FC<AddApplicationModalProps> = ({
             <div>
               <h3>Add New Job Application</h3>
               <p className="modal-subtitle">
-                Persisted directly to your SQLite database
+                Persisted directly to your PostgreSQL database
               </p>
             </div>
           </div>
@@ -205,9 +205,8 @@ export const AddApplicationModal: React.FC<AddApplicationModalProps> = ({
                   if (errors.applicationDate)
                     setErrors((prev) => ({ ...prev, applicationDate: undefined }))
                 }}
-                className={`form-input ${
-                  errors.applicationDate ? 'input-error' : ''
-                }`}
+                className={`form-input ${errors.applicationDate ? 'input-error' : ''
+                  }`}
                 disabled={isSubmitting}
               />
               {errors.applicationDate && (
@@ -297,7 +296,7 @@ export const AddApplicationModal: React.FC<AddApplicationModalProps> = ({
               className="btn-primary"
               disabled={isSubmitting}
             >
-              <span>{isSubmitting ? 'Saving to Database...' : 'Save to SQLite'}</span>
+              <span>{isSubmitting ? 'Saving to Database...' : 'Save to PostgreSQL'}</span>
             </button>
           </div>
         </form>
