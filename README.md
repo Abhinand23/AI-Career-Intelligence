@@ -46,6 +46,24 @@ The platform uses Google's Gemini API to generate personalized resume feedback a
 - Visualize the application pipeline.
 - View recently submitted applications.
 
+
+---
+
+## Screenshots
+
+### Dashboard
+![Dashboard](frontend/public/screenshots/dashboard.png)
+
+### My Applications
+![My Applications](frontend/public/screenshots/applications.png)
+
+### AI Resume Matcher
+![AI Resume Matcher](frontend/public/screenshots/resume-matcher.png)
+
+### AI Interview Preparation
+![Interview Preparation](frontend/public/screenshots/interview-prep.png)
+
+
 ---
 
 ## Technology Stack
