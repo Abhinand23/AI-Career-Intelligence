@@ -36,7 +36,7 @@ function App() {
   const [isAddModalOpen, setIsAddModalOpen] = useState<boolean>(false)
   const [selectedAppForDetail, setSelectedAppForDetail] = useState<Application | null>(null)
 
-  // Centralized function to refresh applications from FastAPI / SQLite after user actions
+  // Centralized function to refresh applications from FastAPI / PostgreSQL after user actions
   const fetchApplications = useCallback(async () => {
     setIsLoading(true)
     setError(null)
@@ -155,6 +155,7 @@ function App() {
         onSelectTab={(tab) => setActiveTab(tab)}
         isOpen={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
+        applicationCount={applications.length}
       />
 
       {/* Main Content Area */}
@@ -178,13 +179,13 @@ function App() {
                 assessmentCount={stats.assessments}
               />
 
-              {/* 4 Stat Overview Cards - Dynamically updated from SQLite */}
+              {/* 4 Stat Overview Cards - Dynamically updated from PostgreSQL */}
               <section className="stats-grid" aria-label="Dashboard Overview Metrics">
                 <StatCard
                   title="Total Applications"
                   value={stats.totalApplications}
                   icon="📋"
-                  subtitle="Saved in SQLite"
+                  subtitle="Saved in PostgreSQL"
                   trend={`${stats.totalApplications} tracked`}
                   colorTheme="blue"
                 />

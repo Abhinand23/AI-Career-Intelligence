@@ -6,6 +6,7 @@ interface SidebarProps {
   onSelectTab: (tab: NavItem) => void
   isOpen: boolean
   onClose: () => void
+  applicationCount: number
 }
 
 interface NavItemConfig {
@@ -17,7 +18,7 @@ interface NavItemConfig {
 
 const navItems: NavItemConfig[] = [
   { id: 'Dashboard', label: 'Dashboard', icon: '📊' },
-  { id: 'My Applications', label: 'My Applications', icon: '💼', badge: '6' },
+  { id: 'My Applications', label: 'My Applications', icon: '💼' },
   { id: 'AI Resume Matcher', label: 'AI Resume Matcher', icon: '⚡', badge: 'AI' },
   { id: 'Interview Prep', label: 'Interview Prep', icon: '🎯' },
   { id: 'Career Insights', label: 'Career Insights', icon: '📈' },
@@ -29,6 +30,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   onSelectTab,
   isOpen,
   onClose,
+  applicationCount,
 }) => {
   return (
     <>
@@ -65,15 +67,16 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   >
                     <span className="nav-icon">{item.icon}</span>
                     <span className="nav-label">{item.label}</span>
-                    {item.badge && (
+                    {item.id === 'My Applications' ? (
+                      <span className="nav-badge">{applicationCount}</span>
+                    ) : item.badge ? (
                       <span
-                        className={`nav-badge ${
-                          item.badge === 'AI' ? 'nav-badge-ai' : ''
-                        }`}
+                        className={`nav-badge ${item.badge === 'AI' ? 'nav-badge-ai' : ''
+                          }`}
                       >
                         {item.badge}
                       </span>
-                    )}
+                    ) : null}
                   </button>
                 </li>
               )
